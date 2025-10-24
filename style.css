@@ -1,0 +1,223 @@
+    body {
+      font-family: "Inter", sans-serif;
+      background-color: #f4f5f7;
+      margin: 0;
+      padding: 0;
+      color: #111;
+    }
+
+    h1 {
+      text-align: center;
+      color: #1e40af;
+      font-size: 28px;
+      margin-top: 30px;
+    }
+
+    .search-bar {
+      display: flex;
+      justify-content: center;
+      margin: 20px 0 40px;
+    }
+
+    input[type="text"] {
+      width: 300px;
+      padding: 10px 15px;
+      border-radius: 6px 0 0 6px;
+      border: 1px solid #ccc;
+      outline: none;
+      font-size: 15px;
+    }
+
+    button {
+      background-color: #0f172a;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 0 6px 6px 0;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px 50px;
+    }
+
+    .card {
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+    }
+
+    .card h2 {
+      font-size: 18px;
+      margin: 0 0 10px;
+      color: #111827;
+    }
+
+    .card p {
+      margin: 3px 0;
+      color: #374151;
+      font-size: 15px;
+    }
+
+    .verified {
+      color: #16a34a;
+      margin-top: 8px;
+      font-weight: 500;
+    }
+
+    .apply-btn {
+      background-color: #0f172a;
+      color: white;
+      border: none;
+      padding: 10px 0;
+      border-radius: 8px;
+      margin-top: 15px;
+      cursor: pointer;
+      font-size: 15px;
+      transition: background-color 0.3s;
+    }
+
+    .apply-btn:hover {
+      background-color: #1e293b;
+    }
+
+    .popup {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #0f172a;
+      color: white;
+      padding: 15px 25px;
+      border-radius: 10px;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      z-index: 10;
+    }
+
+    .popup.show {
+      opacity: 1;
+    }
+
+    /* === МОДАЛЬНОЕ ОКНО === */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.45);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 100;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .modal {
+      background: #fff;
+      padding: 25px 30px;
+      border-radius: 16px;
+      width: 90%;
+      max-width: 420px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+      animation: scaleIn 0.3s ease;
+    }
+
+    .modal h3 {
+      margin-top: 0;
+      margin-bottom: 15px;
+      color: #1e40af;
+      font-size: 20px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .modal input {
+      width: 95%;
+      padding: 12px 14px;
+      margin: 8px 0;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 15px;
+      transition: border-color 0.2s;
+    }
+
+    .modal input:focus {
+      outline: none;
+      border-color: #1e40af;
+    }
+
+    .modal-buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+      gap: 10px;
+    }
+
+    .modal-buttons button {
+      flex: 1;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 0;
+      font-size: 15px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background 0.3s ease, transform 0.1s ease;
+    }
+
+    #cancelBtn {
+      background-color: #e5e7eb;
+      color: #111827;
+    }
+
+    #cancelBtn:hover {
+      background-color: #d1d5db;
+    }
+
+    #submitBtn {
+      background-color: #0f172a;
+      color: white;
+    }
+
+    #submitBtn:hover {
+      background-color: #1e293b;
+      transform: translateY(-1px);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes scaleIn {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 22px;
+      }
+      input[type="text"] {
+        width: 200px;
+      }
+      .container {
+        grid-template-columns: 1fr;
+      }
+    }
